@@ -1,0 +1,481 @@
+import React, { useState } from 'react';
+import { Calculator, TrendingUp, Home, CreditCard, PiggyBank, DollarSign, BarChart3, Wallet } from 'lucide-react';
+
+const FinanceCalculators = () => {
+  const [activeCalc, setActiveCalc] = useState('compound');
+
+  // Калькулятор сложных процентов
+  const CompoundInterestCalc = () => {
+    const [initial, setInitial] = useState(10000);
+    const [monthly, setMonthly] = useState(500);
+    const [rate, setRate] = useState(10);
+    const [years, setYears] = useState(10);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      const futureInitial = initial * Math.pow(1 + r, n);
+      const futureMonthly = monthly * ((Math.pow(1 + r, n) - 1) / r);
+      const total = futureInitial + futureMonthly;
+      const invested = initial + (monthly * n);
+      const earnings = total - invested;
+      
+      setResult({ total, invested, earnings });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Начальная сумма (₽)</label>
+          <input type="number" value={initial} onChange={(e) => setInitial(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Ежемесячное пополнение (₽)</label>
+          <input type="number" value={monthly} onChange={(e) => setMonthly(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Годовая процентная ставка (%)</label>
+          <input type="number" value={rate} onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Срок инвестирования (лет)</label>
+          <input type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium">Итоговая сумма:</span>
+                <span className="text-xl font-bold text-blue-600">{result.total.toLocaleString('ru-RU')} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Вложено:</span>
+                <span>{result.invested.toLocaleString('ru-RU')} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Доход:</span>
+                <span className="text-green-600 font-semibold">{result.earnings.toLocaleString('ru-RU')} ₽</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Калькулятор ипотеки
+  const MortgageCalc = () => {
+    const [price, setPrice] = useState(5000000);
+    const [downPayment, setDownPayment] = useState(1000000);
+    const [rate, setRate] = useState(12);
+    const [years, setYears] = useState(20);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const loanAmount = price - downPayment;
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      const monthly = loanAmount * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = monthly * n;
+      const overpayment = total - loanAmount;
+      
+      setResult({ monthly, total, overpayment, loanAmount });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Стоимость недвижимости (₽)</label>
+          <input type="number" value={price} onChange={(e) => setPrice(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Первоначальный взнос (₽)</label>
+          <input type="number" value={downPayment} onChange={(e) => setDownPayment(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Процентная ставка (%)</label>
+          <input type="number" value={rate} onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Срок кредита (лет)</label>
+          <input type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium">Ежемесячный платеж:</span>
+                <span className="text-xl font-bold text-blue-600">{result.monthly.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Сумма кредита:</span>
+                <span>{result.loanAmount.toLocaleString('ru-RU')} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Общая выплата:</span>
+                <span>{result.total.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Переплата:</span>
+                <span className="text-red-600 font-semibold">{result.overpayment.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Калькулятор потребительского кредита
+  const LoanCalc = () => {
+    const [amount, setAmount] = useState(100000);
+    const [rate, setRate] = useState(18);
+    const [months, setMonths] = useState(12);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const r = rate / 100 / 12;
+      const monthly = amount * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+      const total = monthly * months;
+      const overpayment = total - amount;
+      
+      setResult({ monthly, total, overpayment });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Сумма кредита (₽)</label>
+          <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Процентная ставка (%)</label>
+          <input type="number" value={rate} onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Срок кредита (месяцев)</label>
+          <input type="number" value={months} onChange={(e) => setMonths(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium">Ежемесячный платеж:</span>
+                <span className="text-xl font-bold text-blue-600">{result.monthly.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Общая выплата:</span>
+                <span>{result.total.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Переплата:</span>
+                <span className="text-red-600 font-semibold">{result.overpayment.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Калькулятор накоплений
+  const SavingsCalc = () => {
+    const [goal, setGoal] = useState(1000000);
+    const [current, setCurrent] = useState(0);
+    const [monthly, setMonthly] = useState(10000);
+    const [rate, setRate] = useState(8);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const r = rate / 100 / 12;
+      let balance = current;
+      let months = 0;
+      
+      while (balance < goal && months < 600) {
+        balance = balance * (1 + r) + monthly;
+        months++;
+      }
+      
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+      const totalInvested = current + (monthly * months);
+      const earnings = balance - totalInvested;
+      
+      setResult({ months, years, remainingMonths, totalInvested, earnings, finalAmount: balance });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Цель накоплений (₽)</label>
+          <input type="number" value={goal} onChange={(e) => setGoal(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Текущие накопления (₽)</label>
+          <input type="number" value={current} onChange={(e) => setCurrent(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Ежемесячное пополнение (₽)</label>
+          <input type="number" value={monthly} onChange={(e) => setMonthly(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Годовая доходность (%)</label>
+          <input type="number" value={rate} onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium">Срок достижения цели:</span>
+                <span className="text-xl font-bold text-blue-600">
+                  {result.years > 0 ? `${result.years} л. ` : ''}{result.remainingMonths} мес.
+                </span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Итоговая сумма:</span>
+                <span>{result.finalAmount.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Вложено:</span>
+                <span>{result.totalInvested.toLocaleString('ru-RU')} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Доход от процентов:</span>
+                <span className="text-green-600 font-semibold">{result.earnings.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Калькулятор досрочного погашения
+  const EarlyPaymentCalc = () => {
+    const [loanAmount, setLoanAmount] = useState(1000000);
+    const [rate, setRate] = useState(15);
+    const [months, setMonths] = useState(60);
+    const [earlyPayment, setEarlyPayment] = useState(100000);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const r = rate / 100 / 12;
+      const monthlyOld = loanAmount * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+      const totalOld = monthlyOld * months;
+      
+      const newLoanAmount = loanAmount - earlyPayment;
+      const monthlyNew = newLoanAmount * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+      const totalNew = monthlyNew * months;
+      
+      const savings = totalOld - totalNew - earlyPayment;
+      const monthlySavings = monthlyOld - monthlyNew;
+      
+      setResult({ monthlyOld, monthlyNew, monthlySavings, totalOld, totalNew, savings });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Остаток по кредиту (₽)</label>
+          <input type="number" value={loanAmount} onChange={(e) => setLoanAmount(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Процентная ставка (%)</label>
+          <input type="number" value={rate} onChange={(e) => setRate(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Осталось месяцев</label>
+          <input type="number" value={months} onChange={(e) => setMonths(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Сумма досрочного погашения (₽)</label>
+          <input type="number" value={earlyPayment} onChange={(e) => setEarlyPayment(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-3">
+              <div>
+                <div className="text-sm text-gray-600 mb-1">Ежемесячный платеж:</div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-gray-500 line-through">{result.monthlyOld.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+                  <span className="text-xl font-bold text-blue-600">{result.monthlyNew.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+                </div>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Экономия в месяц:</span>
+                <span className="text-green-600 font-semibold">{result.monthlySavings.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Общая экономия:</span>
+                <span className="text-green-600 font-bold">{result.savings.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  // Калькулятор инфляции
+  const InflationCalc = () => {
+    const [amount, setAmount] = useState(100000);
+    const [inflation, setInflation] = useState(6);
+    const [years, setYears] = useState(10);
+    const [result, setResult] = useState(null);
+
+    const calculate = () => {
+      const futureValue = amount / Math.pow(1 + inflation / 100, years);
+      const loss = amount - futureValue;
+      const lossPercent = (loss / amount) * 100;
+      
+      setResult({ futureValue, loss, lossPercent });
+    };
+
+    return (
+      <div className="space-y-4">
+        <div>
+          <label className="block text-sm font-medium mb-1">Текущая сумма (₽)</label>
+          <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Годовая инфляция (%)</label>
+          <input type="number" value={inflation} onChange={(e) => setInflation(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">Период (лет)</label>
+          <input type="number" value={years} onChange={(e) => setYears(Number(e.target.value))}
+            className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" />
+        </div>
+        <button onClick={calculate}
+          className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+          Рассчитать
+        </button>
+        {result && (
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="space-y-2">
+              <div className="flex justify-between">
+                <span className="font-medium">Покупательная способность:</span>
+                <span className="text-xl font-bold text-blue-600">{result.futureValue.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Потеря стоимости:</span>
+                <span className="text-red-600 font-semibold">{result.loss.toLocaleString('ru-RU', {maximumFractionDigits: 0})} ₽</span>
+              </div>
+              <div className="flex justify-between text-sm">
+                <span>Потеря в процентах:</span>
+                <span className="text-red-600 font-semibold">{result.lossPercent.toFixed(1)}%</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const calculators = [
+    { id: 'compound', name: 'Сложные проценты', icon: TrendingUp, component: CompoundInterestCalc },
+    { id: 'mortgage', name: 'Ипотека', icon: Home, component: MortgageCalc },
+    { id: 'loan', name: 'Кредит', icon: CreditCard, component: LoanCalc },
+    { id: 'savings', name: 'Накопления', icon: PiggyBank, component: SavingsCalc },
+    { id: 'early', name: 'Досрочное погашение', icon: DollarSign, component: EarlyPaymentCalc },
+    { id: 'inflation', name: 'Инфляция', icon: BarChart3, component: InflationCalc },
+  ];
+
+  const ActiveComponent = calculators.find(c => c.id === activeCalc)?.component;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+      <div className="max-w-6xl mx-auto p-6">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <Wallet className="w-10 h-10 text-blue-600" />
+            <h1 className="text-4xl font-bold text-gray-800">Финансовые калькуляторы</h1>
+          </div>
+          <p className="text-gray-600">Инструменты для управления личными финансами и инвестициями</p>
+        </div>
+
+        {/* Navigation */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+          {calculators.map(calc => {
+            const Icon = calc.icon;
+            return (
+              <button
+                key={calc.id}
+                onClick={() => setActiveCalc(calc.id)}
+                className={`p-4 rounded-xl font-medium transition-all ${
+                  activeCalc === calc.id
+                    ? 'bg-blue-600 text-white shadow-lg scale-105'
+                    : 'bg-white text-gray-700 hover:bg-blue-50 hover:shadow-md'
+                }`}
+              >
+                <Icon className={`w-6 h-6 mx-auto mb-2 ${activeCalc === calc.id ? 'text-white' : 'text-blue-600'}`} />
+                <div className="text-sm">{calc.name}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Calculator */}
+        <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <Calculator className="w-7 h-7 text-blue-600" />
+            <h2 className="text-2xl font-bold text-gray-800">
+              {calculators.find(c => c.id === activeCalc)?.name}
+            </h2>
+          </div>
+          {ActiveComponent && <ActiveComponent />}
+        </div>
+
+        {/* Footer */}
+        <div className="text-center mt-8 text-sm text-gray-500">
+          <p>Расчеты являются приблизительными и предназначены для ознакомительных целей</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FinanceCalculators;
